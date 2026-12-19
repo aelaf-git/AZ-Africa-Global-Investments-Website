@@ -8,7 +8,7 @@ type OptimizedImageProps = {
   fetchPriority?: 'high' | 'low' | 'auto';
 };
 
-/** Serves WebP with PNG fallback for images optimized via scripts/optimize-images.py */
+/** Serves WebP with PNG/JPG fallback for images optimized via scripts/optimize-images.py */
 const OptimizedImage = ({
   src,
   alt,
@@ -21,7 +21,7 @@ const OptimizedImage = ({
   const webpSrc = src.replace(/\.(png|jpe?g)$/i, '.webp');
 
   return (
-    <picture>
+    <picture className="contents">
       <source srcSet={webpSrc} type="image/webp" />
       <img
         src={src}

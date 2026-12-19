@@ -1,18 +1,12 @@
-
 import { useState, useEffect } from "react";
 import { ChevronUp } from "lucide-react";
 
 const ScrollToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
 
-  // Show button when scrolled down 500px - AELAF
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > 500) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 500);
     };
 
     window.addEventListener('scroll', toggleVisibility);
@@ -32,7 +26,7 @@ const ScrollToTop = () => {
       {isVisible && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-40 bg-primary/80 backdrop-blur-sm hover:bg-primary text-white p-3 rounded-full shadow-lg transition-all duration-300 animate-fade-in"
+          className="fixed bottom-8 right-8 z-40 bg-accent hover:bg-accent/90 text-navy p-3 rounded-full shadow-lg transition-all duration-300 animate-fade-in"
           aria-label="Scroll to top"
         >
           <ChevronUp className="h-6 w-6" />

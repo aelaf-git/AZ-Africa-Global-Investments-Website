@@ -27,29 +27,44 @@ const Navbar = () => {
   }, []);
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white/90 backdrop-blur-md py-3 border-b border-gray-100' : 'py-6'}`}>
+    <nav
+      className={`fixed w-full z-50 bg-white/95 backdrop-blur-md transition-all duration-300 ${
+        isScrolled || isMobileMenuOpen
+          ? 'py-3 border-b border-navy/10 shadow-sm'
+          : 'py-4 border-b border-navy/5'
+      }`}
+    >
       <div className="container mx-auto px-4 flex justify-between items-center">
         <div className="flex items-center min-w-0">
-          <Link to="/" className="flex items-center gap-2 md:gap-3 min-w-0">
+          <Link to="/" className="flex items-center min-w-0" aria-label="AZ Africa Global Investments home">
+            <OptimizedImage
+              src="/az-main.png"
+              alt="AZ Africa Global Investments"
+              className="hidden md:block h-12 lg:h-14 w-auto object-contain"
+              width={1024}
+              height={411}
+              loading="eager"
+              fetchPriority="high"
+            />
             <OptimizedImage
               src="/az-logo.png"
               alt="AZ Africa Global Investments"
-              className="h-10 md:h-14 w-auto object-contain shrink-0"
+              className="md:hidden h-11 w-auto object-contain"
               width={256}
               height={198}
               loading="eager"
               fetchPriority="high"
             />
-            <span className="text-base md:text-xl font-bold text-foreground truncate hidden sm:inline">
-              AZ Africa <span className="text-primary font-extrabold">Global Investments</span>
-            </span>
           </Link>
         </div>
 
-        <ul className="hidden xl:flex items-center space-x-6">
+        <ul className="hidden lg:flex items-center space-x-5">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className="text-gray-600 hover:text-primary transition-colors text-sm">
+              <a
+                href={link.href}
+                className="text-navy/80 hover:text-green-dark transition-colors text-sm font-medium"
+              >
                 {link.label}
               </a>
             </li>
@@ -57,39 +72,43 @@ const Navbar = () => {
         </ul>
 
         <div className="hidden lg:flex items-center space-x-3 shrink-0">
-          <Button asChild variant="ghost" className="text-gray-600 hover:text-primary">
+          <Button asChild variant="ghost" className="text-navy hover:text-green-dark">
             <a href="#contact">Contact</a>
           </Button>
-          <Button asChild className="bg-primary hover:bg-primary/90 text-white px-5">
+          <Button asChild variant="secondary" className="px-5 font-semibold">
             <a href="#contact">Partner With Us</a>
           </Button>
         </div>
 
-        <button className="lg:hidden text-foreground shrink-0" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} aria-label="Toggle menu">
+        <button
+          className="lg:hidden text-navy shrink-0"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle menu"
+        >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-white/95 backdrop-blur-lg absolute top-full left-0 w-full py-4 shadow-lg max-h-[80vh] overflow-y-auto">
+        <div className="lg:hidden bg-white absolute top-full left-0 w-full py-4 shadow-lg max-h-[80vh] overflow-y-auto border-t border-navy/10">
           <div className="container mx-auto px-4">
             <ul className="flex flex-col space-y-1">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-gray-600 hover:text-primary transition-colors block py-2.5"
+                    className="text-navy/80 hover:text-green-dark transition-colors block py-2.5 font-medium"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {link.label}
                   </a>
                 </li>
               ))}
-              <li className="pt-4 flex flex-col space-y-3 border-t border-gray-100 mt-2">
-                <Button asChild variant="ghost" className="text-gray-600 hover:text-primary w-full justify-start">
+              <li className="pt-4 flex flex-col space-y-3 border-t border-navy/10 mt-2">
+                <Button asChild variant="ghost" className="text-navy w-full justify-start">
                   <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>Contact</a>
                 </Button>
-                <Button asChild className="bg-primary hover:bg-primary/90 text-white w-full">
+                <Button asChild variant="secondary" className="w-full font-semibold">
                   <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>Partner With Us</a>
                 </Button>
               </li>

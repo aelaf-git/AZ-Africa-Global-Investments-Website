@@ -67,18 +67,23 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				// Brand colors for AZ Africa
+				navy: {
+					DEFAULT: 'hsl(var(--navy))',
+					foreground: '#ffffff',
+				},
+				'green-dark': 'hsl(var(--green-dark))',
 				az: {
-					white: '#ffffff', // White background
-					primary: '#16a34a', // Primary Green
-					light: '#4ade80', // Light Green
-					dark: '#15803d', // Dark Green
-					accent: '#facc15', // Yellow Accent
+					white: '#ffffff',
+					primary: '#00C848',
+					light: '#3DDB6A',
+					dark: '#007A2E',
+					accent: '#F8D000',
+					navy: '#000848',
 				}
 			},
 			fontFamily: {
-				sans: ['Inter var', 'sans-serif'],
-				display: ['Poppins', 'sans-serif'],
+				sans: ['"Source Sans 3"', 'sans-serif'],
+				display: ['"Libre Baskerville"', 'serif'],
 			},
 			borderRadius: {
 				'xs': '0.125rem',   // 2px
